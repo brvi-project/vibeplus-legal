@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syarat & Ketentuan – Vibe+</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:        #0a0a0f;
+      --surface:   #111118;
+      --border:    #1e1e2e;
+      --accent:    #c8f135;
+      --accent2:   #7b61ff;
+      --text:      #e8e8f0;
+      --muted:     #6b6b80;
+      --radius:    12px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      line-height: 1.8;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.6;
+    }
+
+    .blobs { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .blob { position: absolute; border-radius: 50%; filter: blur(120px); opacity: 0.12; }
+    .blob-1 { width: 500px; height: 500px; background: var(--accent2); top: -100px; right: -100px; }
+    .blob-2 { width: 400px; height: 400px; background: var(--accent); bottom: -80px; left: -80px; }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 64px 24px 100px;
+    }
+
+    header { margin-bottom: 56px; animation: fadeUp 0.7s ease both; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(123,97,255,0.10);
+      border: 1px solid rgba(123,97,255,0.25);
+      color: var(--accent2);
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+    .badge::before { content: '●'; font-size: 8px; animation: pulse 2s infinite; }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+    h1 span { color: var(--accent); }
+
+    .meta {
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent2) 0%, transparent 60%);
+      margin: 32px 0;
+      opacity: 0.3;
+    }
+
+    .intro-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent2);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 48px;
+      font-size: 14px;
+      color: #a0a0b8;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+
+    section {
+      margin-bottom: 40px;
+      animation: fadeUp 0.6s ease both;
+    }
+    section:nth-child(2) { animation-delay: 0.05s; }
+    section:nth-child(3) { animation-delay: 0.10s; }
+    section:nth-child(4) { animation-delay: 0.15s; }
+    section:nth-child(5) { animation-delay: 0.20s; }
+    section:nth-child(6) { animation-delay: 0.25s; }
+    section:nth-child(7) { animation-delay: 0.30s; }
+    section:nth-child(8) { animation-delay: 0.35s; }
+    section:nth-child(9) { animation-delay: 0.40s; }
+    section:nth-child(10) { animation-delay: 0.45s; }
+    section:nth-child(11) { animation-delay: 0.50s; }
+
+    .section-inner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      transition: border-color 0.2s;
+    }
+    .section-inner:hover { border-color: rgba(123,97,255,0.2); }
+
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(123,97,255,0.12);
+      color: var(--accent2);
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    p { color: #a0a0b8; margin-bottom: 12px; }
+    p:last-child { margin-bottom: 0; }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    ul li {
+      display: flex;
+      gap: 10px;
+      color: #a0a0b8;
+      font-size: 14px;
+    }
+    ul li::before {
+      content: '→';
+      color: var(--accent2);
+      flex-shrink: 0;
+      font-weight: 600;
+    }
+
+    .warning-box {
+      background: rgba(255, 80, 80, 0.06);
+      border: 1px solid rgba(255, 80, 80, 0.2);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-top: 16px;
+      font-size: 13px;
+      color: #ff9090;
+    }
+    .warning-box strong { color: #ff6060; }
+
+    .contact-card {
+      background: linear-gradient(135deg, rgba(123,97,255,0.08) 0%, rgba(200,241,53,0.06) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      margin-top: 48px;
+      text-align: center;
+      animation: fadeUp 0.6s 0.55s ease both;
+    }
+    .contact-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .contact-card p { font-size: 14px; }
+    .email-link {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 24px;
+      background: var(--accent2);
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      border-radius: 100px;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .email-link:hover { opacity: 0.85; transform: translateY(-1px); }
+
+    footer {
+      margin-top: 64px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      animation: fadeUp 0.6s 0.6s ease both;
+    }
+    footer strong { color: var(--accent); font-family: 'Syne', sans-serif; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.3; }
+    }
+
+    @media (max-width: 600px) {
+      .wrapper { padding: 40px 16px 80px; }
+      .section-inner { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="blobs">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+</div>
+
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <header>
+    <div class="badge">Legal · Terms</div>
+    <h1>Syarat &amp; Ketentuan<br><span>Vibe+</span></h1>
+    <div class="meta">
+      <span>📅 Berlaku sejak: 15 April 2026</span>
+      <span>🔄 Terakhir diperbarui: 15 April 2026</span>
+    </div>
+    <div class="divider"></div>
+  </header>
+
+  <!-- INTRO -->
+  <div class="intro-card">
+    Selamat datang di Vibe+ — platform penemuan dan marketplace event terbesar di Indonesia. Dengan mengakses atau menggunakan aplikasi, situs web, dan layanan Vibe+ ("Platform"), Anda menyetujui untuk terikat oleh Syarat &amp; Ketentuan ini. Harap baca dengan seksama sebelum menggunakan layanan kami. Jika Anda tidak menyetujui ketentuan ini, harap hentikan penggunaan Platform.
+  </div>
+
+  <!-- 1 -->
+  <section>
+    <div class="section-inner">
+      <h2><span class="num">01</span> Definisi</h2>
+      <ul>
+        <li><strong style="color:#fff">Vibe+ / Platform:</strong> aplikasi mobile, situs web, dan seluruh layanan yang dioperasikan oleh PT Vibe Plus Indonesia.</li>
+        <li><strong style="color:#fff">Pengguna:</strong> individu yang mendaftar dan menggunakan layanan Vibe+.</li>
+        <li><strong style="color:#fff">Event Organizer (EO):</strong> pihak yang mendaftarkan dan mempublikasikan event melalui Platform.</li>
+        <li><strong style="color:#fff">Tiket:</strong> bukti hak masuk ke suatu event yang diterbitkan melalui Platform.</li>
+        <li><strong style="color:#fff">Langganan:</strong> paket berlangganan bulanan Vibe+ (Basic, Plus, atau Premium).</li>
+        <li><strong style="color:#fff">Konten:</strong> semua teks, gambar, video, ulasan, dan materi lain yang diunggah ke Platform.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section>
+    <div class="section-inner">
+      <h2><span class="num">02</span> Kelayakan Pengguna</h2>
+      <p>Untuk menggunakan Vibe+, Anda harus memenuhi syarat berikut:</p>
+      <ul>
+        <li>Berusia minimal <strong style="color:#fff">18 tahun</strong> atau mendapatkan persetujuan orang tua/wali yang sah.</li>
+        <li>Memiliki kapasitas hukum yang cukup untuk membuat perjanjian yang mengikat.</li>
+        <li>Tidak pernah dilarang menggunakan Platform berdasarkan keputusan kami sebelumnya.</li>
+        <li>Memberikan informasi pendaftaran yang akurat, lengkap, dan terkini.</li>
+      </ul>
+      <p style="margin-top:12px;">Vibe+ berhak menangguhkan atau menghapus akun yang terbukti memberikan informasi palsu.</p>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section>
+    <div class="section-inner">
+      <h2><span class="num">03</span> Akun Pengguna</h2>
+      <ul>
+        <li>Anda bertanggung jawab penuh atas keamanan akun dan kata sandi Anda.</li>
+        <li>Satu orang hanya diperkenankan memiliki satu akun aktif.</li>
+        <li>Anda wajib segera memberitahu kami jika mendeteksi akses tidak sah ke akun Anda.</li>
+        <li>Vibe+ tidak bertanggung jawab atas kerugian akibat penggunaan akun tanpa izin yang terjadi sebelum pelaporan.</li>
+        <li>Akun tidak dapat dipindahtangankan kepada pihak lain.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section>
+    <div class="section-inner">
+      <h2><span class="num">04</span> Layanan dan Langganan</h2>
+      <p>Vibe+ menyediakan tiga jenis layanan utama:</p>
+      <ul>
+        <li><strong style="color:#fff">Penemuan Event:</strong> agregasi dan kurasi event dari berbagai EO di seluruh Indonesia, tersedia gratis dengan fitur terbatas atau melalui paket langganan.</li>
+        <li><strong style="color:#fff">Marketplace Tiket:</strong> pembelian tiket event secara langsung melalui Platform dengan komisi 10–15% per transaksi.</li>
+        <li><strong style="color:#fff">Langganan Premium:</strong> paket Basic (Rp49.000/bulan), Plus (Rp99.000/bulan), dan Premium (Rp199.000/bulan) dengan benefit eksklusif masing-masing.</li>
+      </ul>
+      <p style="margin-top:12px;">Harga dan benefit langganan dapat berubah sewaktu-waktu dengan pemberitahuan minimal 14 hari sebelumnya.</p>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section>
+    <div class="section-inner">
+      <h2><span class="num">05</span> Pembayaran dan Pengembalian Dana</h2>
+      <ul>
+        <li>Semua transaksi diproses melalui Midtrans sebagai payment gateway yang telah berizin di Indonesia.</li>
+        <li>Harga yang tertera sudah termasuk pajak yang berlaku, kecuali disebutkan lain.</li>
+        <li>Pembayaran bersifat final kecuali event dibatalkan oleh EO atau terdapat kesalahan teknis yang terbukti dari pihak Vibe+.</li>
+        <li>Pengembalian dana tiket akibat pembatalan event oleh EO akan diproses dalam <strong style="color:#fff">7–14 hari kerja</strong> ke metode pembayaran asal.</li>
+        <li>Langganan yang telah berjalan tidak dapat di-refund secara prorata, namun dapat dibatalkan kapan saja dan berlaku hingga akhir periode berjalan.</li>
+        <li>Pengguna yang melakukan chargeback tidak sah akan diblokir dari Platform.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section>
+    <div class="section-inner">
+      <h2><span class="num">06</span> Kebijakan Tiket</h2>
+      <ul>
+        <li>Tiket yang telah dibeli tidak dapat dikembalikan kecuali event dibatalkan oleh penyelenggara.</li>
+        <li>Transfer tiket kepada orang lain diperbolehkan hanya melalui fitur resmi yang disediakan Platform.</li>
+        <li>Penjualan kembali tiket (resell) dengan harga di atas nilai nominal dilarang keras di Platform.</li>
+        <li>Vibe+ tidak bertanggung jawab atas tiket yang hilang akibat kelalaian pengguna.</li>
+        <li>QR code tiket bersifat unik dan hanya dapat digunakan satu kali. Penggandaan tiket merupakan tindakan ilegal.</li>
+      </ul>
+      <div class="warning-box">
+        <strong>⚠️ Peringatan:</strong> Pemalsuan atau penggandaan tiket merupakan pelanggaran hukum dan akan dilaporkan kepada pihak berwenang.
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section>
+    <div class="section-inner">
+      <h2><span class="num">07</span> Kewajiban dan Larangan Pengguna</h2>
+      <p>Dengan menggunakan Platform, Anda setuju untuk <strong style="color:#fff">tidak</strong>:</p>
+      <ul>
+        <li>Menggunakan Platform untuk tujuan ilegal, penipuan, atau merugikan pihak lain.</li>
+        <li>Mengunggah konten yang mengandung SARA, pornografi, kekerasan, atau melanggar hukum Indonesia.</li>
+        <li>Melakukan scraping, crawling, atau pengambilan data Platform secara otomatis tanpa izin tertulis.</li>
+        <li>Membuat akun palsu, menggunakan identitas orang lain, atau memanipulasi ulasan/rating.</li>
+        <li>Mencoba meretas, mengganggu, atau merusak sistem keamanan Platform.</li>
+        <li>Menyebarkan spam, malware, atau konten berbahaya melalui Platform.</li>
+        <li>Melanggar hak kekayaan intelektual Vibe+ atau pihak ketiga manapun.</li>
+        <li>Menggunakan VPN atau cara lain untuk menghindari pembatasan geografis Platform.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section>
+    <div class="section-inner">
+      <h2><span class="num">08</span> Konten yang Diunggah Pengguna</h2>
+      <ul>
+        <li>Anda mempertahankan hak atas konten yang Anda unggah, namun memberikan Vibe+ lisensi non-eksklusif, bebas royalti, untuk menggunakannya di Platform.</li>
+        <li>Anda menjamin bahwa konten yang Anda unggah tidak melanggar hak pihak ketiga manapun.</li>
+        <li>Vibe+ berhak menghapus konten yang melanggar ketentuan ini tanpa pemberitahuan sebelumnya.</li>
+        <li>Ulasan dan rating event harus jujur dan berdasarkan pengalaman nyata. Manipulasi ulasan akan mengakibatkan penangguhan akun.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section>
+    <div class="section-inner">
+      <h2><span class="num">09</span> Ketentuan untuk Event Organizer</h2>
+      <ul>
+        <li>EO bertanggung jawab penuh atas keakuratan informasi event yang dipublikasikan.</li>
+        <li>EO wajib menyelenggarakan event sesuai dengan deskripsi yang tercantum di Platform.</li>
+        <li>Pembatalan event harus diberitahukan kepada Vibe+ minimal <strong style="color:#fff">48 jam</strong> sebelum waktu pelaksanaan.</li>
+        <li>EO yang membatalkan event secara berulang dapat dikenai sanksi berupa penurunan tier atau penonaktifan akun.</li>
+        <li>Dana hasil penjualan tiket akan dicairkan melalui sistem escrow Midtrans setelah event selesai dilaksanakan.</li>
+        <li>Komisi Platform sebesar 10–15% akan dipotong otomatis dari setiap transaksi tiket.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section>
+    <div class="section-inner">
+      <h2><span class="num">10</span> Batasan Tanggung Jawab</h2>
+      <p>Vibe+ tidak bertanggung jawab atas:</p>
+      <ul>
+        <li>Kualitas, keamanan, atau penyelenggaraan event oleh EO pihak ketiga.</li>
+        <li>Kerugian tidak langsung, insidental, atau konsekuensial yang timbul dari penggunaan Platform.</li>
+        <li>Gangguan layanan akibat force majeure (bencana alam, perang, pandemi, gangguan infrastruktur).</li>
+        <li>Konten yang diunggah oleh pengguna atau EO lain di Platform.</li>
+        <li>Kerugian akibat akses tidak sah ke akun yang terjadi sebelum pelaporan kepada kami.</li>
+      </ul>
+      <p style="margin-top:12px;">Tanggung jawab maksimal Vibe+ kepada pengguna dalam kondisi apapun tidak melebihi jumlah yang telah dibayarkan pengguna kepada Vibe+ dalam 3 bulan terakhir.</p>
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section>
+    <div class="section-inner">
+      <h2><span class="num">11</span> Penangguhan dan Penghentian Akun</h2>
+      <ul>
+        <li>Vibe+ berhak menangguhkan atau menghapus akun yang melanggar Syarat &amp; Ketentuan ini tanpa pemberitahuan sebelumnya.</li>
+        <li>Pengguna yang akunnya dihapus karena pelanggaran tidak berhak atas pengembalian dana langganan yang tersisa.</li>
+        <li>Anda dapat menghapus akun kapan saja melalui menu Pengaturan → Akun → Hapus Akun.</li>
+        <li>Setelah penghapusan akun, tiket yang masih aktif tetap berlaku namun tidak dapat diakses melalui aplikasi — hubungi support kami untuk alternatif verifikasi.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 12 -->
+  <section>
+    <div class="section-inner">
+      <h2><span class="num">12</span> Kekayaan Intelektual</h2>
+      <ul>
+        <li>Seluruh elemen Platform termasuk nama, logo, desain, kode, dan konten Vibe+ adalah milik PT Vibe Plus Indonesia dan dilindungi oleh hukum kekayaan intelektual Indonesia.</li>
+        <li>Anda tidak diperkenankan menyalin, memodifikasi, mendistribusikan, atau membuat karya turunan dari konten Platform tanpa izin tertulis.</li>
+        <li>Nama "Vibe+" dan logo terkait adalah merek dagang terdaftar milik PT Vibe Plus Indonesia.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 13 -->
+  <section>
+    <div class="section-inner">
+      <h2><span class="num">13</span> Perubahan Layanan dan Ketentuan</h2>
+      <ul>
+        <li>Vibe+ berhak mengubah, menambah, atau menghapus fitur layanan kapan saja.</li>
+        <li>Perubahan pada Syarat &amp; Ketentuan akan diberitahukan melalui notifikasi aplikasi atau email minimal <strong style="color:#fff">14 hari</strong> sebelum berlaku.</li>
+        <li>Penggunaan Platform setelah perubahan berlaku dianggap sebagai penerimaan atas ketentuan baru.</li>
+        <li>Jika Anda tidak menyetujui perubahan, Anda dapat menghapus akun sebelum ketentuan baru berlaku.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 14 -->
+  <section>
+    <div class="section-inner">
+      <h2><span class="num">14</span> Hukum yang Berlaku dan Penyelesaian Sengketa</h2>
+      <p>Syarat &amp; Ketentuan ini diatur oleh dan ditafsirkan berdasarkan hukum Republik Indonesia. Dalam hal terjadi sengketa:</p>
+      <ul>
+        <li>Para pihak akan berupaya menyelesaikan sengketa melalui musyawarah mufakat dalam waktu 30 hari.</li>
+        <li>Jika musyawarah gagal, sengketa akan diselesaikan melalui Badan Arbitrase Nasional Indonesia (BANI) atau Pengadilan Negeri Jakarta Selatan.</li>
+        <li>Pengaduan konsumen dapat diajukan melalui BPSK (Badan Penyelesaian Sengketa Konsumen) sesuai UU Perlindungan Konsumen No. 8 Tahun 1999.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <div class="contact-card">
+    <h3>Ada pertanyaan tentang ketentuan ini?</h3>
+    <p>Tim legal kami siap membantu Anda memahami hak dan kewajiban sebagai pengguna Vibe+.</p>
+    <a href="mailto:legal@vibeplus.id" class="email-link">legal@vibeplus.id</a>
+    <p style="margin-top:16px; font-size:13px;">
+      PT Vibe Plus Indonesia · Jakarta, Indonesia<br>
+      Instagram: <a href="https://instagram.com/vibeplus.id" style="color:var(--accent); text-decoration:none;">@vibeplus.id</a>
+    </p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 <strong>Vibe+</strong> · Semua hak dilindungi undang-undang</p>
+    <p style="margin-top:6px;">Netflix-nya Event Indonesia 🎉</p>
+  </footer>
+
+</div>
+</body>
+</html>
