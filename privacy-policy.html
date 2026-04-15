@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kebijakan Privasi – Vibe+</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:        #0a0a0f;
+      --surface:   #111118;
+      --border:    #1e1e2e;
+      --accent:    #c8f135;
+      --accent2:   #7b61ff;
+      --text:      #e8e8f0;
+      --muted:     #6b6b80;
+      --radius:    12px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      line-height: 1.8;
+      min-height: 100vh;
+    }
+
+    /* ── noise overlay ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.6;
+    }
+
+    /* ── glow blobs ── */
+    .blobs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.12;
+    }
+    .blob-1 { width: 500px; height: 500px; background: var(--accent2); top: -100px; left: -100px; }
+    .blob-2 { width: 400px; height: 400px; background: var(--accent); bottom: -80px; right: -80px; }
+
+    /* ── layout ── */
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 64px 24px 100px;
+    }
+
+    /* ── header ── */
+    header {
+      margin-bottom: 56px;
+      animation: fadeUp 0.7s ease both;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(200,241,53,0.08);
+      border: 1px solid rgba(200,241,53,0.2);
+      color: var(--accent);
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+    .badge::before { content: '●'; font-size: 8px; animation: pulse 2s infinite; }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+    h1 span { color: var(--accent); }
+
+    .meta {
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .meta span { display: flex; align-items: center; gap: 6px; }
+
+    /* ── divider ── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent) 0%, transparent 60%);
+      margin: 32px 0;
+      opacity: 0.3;
+    }
+
+    /* ── intro card ── */
+    .intro-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      margin-bottom: 48px;
+      font-size: 14px;
+      color: #a0a0b8;
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+
+    /* ── sections ── */
+    section {
+      margin-bottom: 40px;
+      animation: fadeUp 0.6s ease both;
+    }
+    section:nth-child(2) { animation-delay: 0.05s; }
+    section:nth-child(3) { animation-delay: 0.10s; }
+    section:nth-child(4) { animation-delay: 0.15s; }
+    section:nth-child(5) { animation-delay: 0.20s; }
+    section:nth-child(6) { animation-delay: 0.25s; }
+    section:nth-child(7) { animation-delay: 0.30s; }
+    section:nth-child(8) { animation-delay: 0.35s; }
+    section:nth-child(9) { animation-delay: 0.40s; }
+
+    .section-inner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      transition: border-color 0.2s;
+    }
+    .section-inner:hover { border-color: rgba(200,241,53,0.15); }
+
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(200,241,53,0.1);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    p { color: #a0a0b8; margin-bottom: 12px; }
+    p:last-child { margin-bottom: 0; }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    ul li {
+      display: flex;
+      gap: 10px;
+      color: #a0a0b8;
+      font-size: 14px;
+    }
+    ul li::before {
+      content: '→';
+      color: var(--accent);
+      flex-shrink: 0;
+      font-weight: 600;
+    }
+
+    /* ── contact card ── */
+    .contact-card {
+      background: linear-gradient(135deg, rgba(123,97,255,0.08) 0%, rgba(200,241,53,0.06) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      margin-top: 48px;
+      text-align: center;
+      animation: fadeUp 0.6s 0.45s ease both;
+    }
+    .contact-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .contact-card p { font-size: 14px; }
+    .email-link {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 24px;
+      background: var(--accent);
+      color: #0a0a0f;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      border-radius: 100px;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .email-link:hover { opacity: 0.85; transform: translateY(-1px); }
+
+    /* ── footer ── */
+    footer {
+      margin-top: 64px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      animation: fadeUp 0.6s 0.5s ease both;
+    }
+    footer strong { color: var(--accent); font-family: 'Syne', sans-serif; }
+
+    /* ── keyframes ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.3; }
+    }
+
+    /* ── responsive ── */
+    @media (max-width: 600px) {
+      .wrapper { padding: 40px 16px 80px; }
+      .section-inner { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="blobs">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+</div>
+
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <header>
+    <div class="badge">Legal · Privacy</div>
+    <h1>Kebijakan Privasi<br><span>Vibe+</span></h1>
+    <div class="meta">
+      <span>📅 Berlaku sejak: 15 April 2026</span>
+      <span>🔄 Terakhir diperbarui: 15 April 2026</span>
+    </div>
+    <div class="divider"></div>
+  </header>
+
+  <!-- INTRO -->
+  <div class="intro-card">
+    Vibe+ ("kami", "aplikasi") berkomitmen untuk melindungi privasi Anda. Kebijakan ini menjelaskan bagaimana kami mengumpulkan, menggunakan, menyimpan, dan melindungi informasi pribadi Anda saat menggunakan aplikasi, layanan, dan platform Vibe+. Dengan menggunakan Vibe+, Anda menyetujui ketentuan dalam kebijakan ini.
+  </div>
+
+  <!-- 1. DATA YANG DIKUMPULKAN -->
+  <section>
+    <div class="section-inner">
+      <h2><span class="num">01</span> Data yang Kami Kumpulkan</h2>
+      <p>Kami mengumpulkan beberapa kategori data berikut:</p>
+      <ul>
+        <li>Informasi akun: nama, alamat email, nomor telepon, foto profil, dan kata sandi terenkripsi saat Anda mendaftar.</li>
+        <li>Data transaksi: riwayat pembelian tiket, paket langganan, dan detail pembayaran yang diproses melalui Midtrans (kami tidak menyimpan data kartu kredit/debit secara langsung).</li>
+        <li>Data penggunaan: event yang Anda lihat, simpan, atau beli; interaksi dalam aplikasi; dan preferensi konten.</li>
+        <li>Data lokasi: lokasi kota/area untuk menampilkan event terdekat (hanya jika Anda memberikan izin).</li>
+        <li>Data perangkat: tipe perangkat, sistem operasi, versi aplikasi, ID perangkat anonim, dan log crash untuk keperluan debug.</li>
+        <li>Data komunikasi: pesan yang Anda kirim melalui fitur chat dalam aplikasi antara pengguna dan EO.</li>
+        <li>Konten yang Anda unggah: foto profil dan konten lain yang Anda kirimkan ke platform.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2. PENGGUNAAN DATA -->
+  <section>
+    <div class="section-inner">
+      <h2><span class="num">02</span> Bagaimana Kami Menggunakan Data Anda</h2>
+      <p>Data yang kami kumpulkan digunakan untuk:</p>
+      <ul>
+        <li>Menjalankan dan menyediakan layanan Vibe+, termasuk penemuan event, pembelian tiket, dan manajemen langganan.</li>
+        <li>Mempersonalisasi rekomendasi event berdasarkan preferensi dan riwayat aktivitas Anda.</li>
+        <li>Memproses pembayaran dan transaksi secara aman melalui gateway pembayaran pihak ketiga.</li>
+        <li>Mengirimkan notifikasi terkait event, pembaruan aplikasi, atau promo (dapat dimatikan di pengaturan).</li>
+        <li>Mendeteksi dan mencegah penipuan, penyalahgunaan, serta aktivitas ilegal di platform.</li>
+        <li>Meningkatkan kualitas layanan melalui analitik penggunaan secara agregat dan anonim.</li>
+        <li>Mematuhi kewajiban hukum yang berlaku di Indonesia.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. BERBAGI DATA -->
+  <section>
+    <div class="section-inner">
+      <h2><span class="num">03</span> Berbagi Data dengan Pihak Ketiga</h2>
+      <p>Kami <strong style="color:#fff">tidak menjual</strong> data pribadi Anda. Data hanya dibagikan dalam kondisi berikut:</p>
+      <ul>
+        <li><strong style="color:#fff">Event Organizer (EO):</strong> nama dan kontak Anda dibagikan kepada EO terkait saat Anda membeli tiket event mereka, untuk keperluan verifikasi kehadiran.</li>
+        <li><strong style="color:#fff">Midtrans:</strong> sebagai payment gateway untuk memproses transaksi pembayaran secara aman.</li>
+        <li><strong style="color:#fff">Firebase (Google):</strong> untuk autentikasi, database real-time, push notification, dan pelaporan crash (Crashlytics).</li>
+        <li><strong style="color:#fff">Supabase:</strong> sebagai penyimpanan database backend platform kami.</li>
+        <li><strong style="color:#fff">Penegak hukum:</strong> jika diwajibkan oleh peraturan perundang-undangan Indonesia atau perintah pengadilan yang sah.</li>
+        <li><strong style="color:#fff">Mitra bisnis:</strong> dalam bentuk data agregat dan anonim (tidak dapat mengidentifikasi individu) untuk keperluan analitik dan pengembangan fitur.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. KEAMANAN DATA -->
+  <section>
+    <div class="section-inner">
+      <h2><span class="num">04</span> Keamanan Data</h2>
+      <p>Kami menerapkan langkah-langkah teknis dan organisasi yang wajar untuk melindungi data Anda, termasuk:</p>
+      <ul>
+        <li>Enkripsi data saat transit menggunakan HTTPS/TLS.</li>
+        <li>Penyimpanan kata sandi menggunakan metode hashing yang aman (bcrypt).</li>
+        <li>Akses data internal dibatasi berdasarkan prinsip least privilege.</li>
+        <li>Sistem escrow Midtrans untuk melindungi dana transaksi sponsor dan tiket.</li>
+        <li>Pemantauan keamanan dan pembaruan rutin pada infrastruktur platform.</li>
+      </ul>
+      <p style="margin-top:16px;">Namun, tidak ada sistem yang 100% aman. Jika terjadi pelanggaran data yang signifikan, kami akan memberitahu pengguna yang terdampak sesuai ketentuan hukum yang berlaku.</p>
+    </div>
+  </section>
+
+  <!-- 5. HAK PENGGUNA -->
+  <section>
+    <div class="section-inner">
+      <h2><span class="num">05</span> Hak-Hak Anda</h2>
+      <p>Sebagai pengguna, Anda memiliki hak untuk:</p>
+      <ul>
+        <li><strong style="color:#fff">Mengakses:</strong> meminta salinan data pribadi yang kami miliki tentang Anda.</li>
+        <li><strong style="color:#fff">Mengoreksi:</strong> memperbarui data yang tidak akurat melalui pengaturan profil aplikasi.</li>
+        <li><strong style="color:#fff">Menghapus:</strong> meminta penghapusan akun dan data pribadi Anda, dengan ketentuan data transaksi disimpan sesuai kewajiban hukum.</li>
+        <li><strong style="color:#fff">Membatasi:</strong> membatasi pemrosesan data tertentu dalam pengaturan aplikasi (misalnya menonaktifkan notifikasi atau izin lokasi).</li>
+        <li><strong style="color:#fff">Portabilitas:</strong> meminta ekspor data Anda dalam format yang dapat dibaca mesin.</li>
+        <li><strong style="color:#fff">Menolak:</strong> menolak pemrosesan data untuk tujuan pemasaran langsung kapan saja.</li>
+      </ul>
+      <p style="margin-top:16px;">Untuk menggunakan hak-hak ini, hubungi kami di <strong style="color:var(--accent)">privacy@vibeplus.id</strong></p>
+    </div>
+  </section>
+
+  <!-- 6. RETENSI DATA -->
+  <section>
+    <div class="section-inner">
+      <h2><span class="num">06</span> Retensi dan Penghapusan Data</h2>
+      <ul>
+        <li>Data akun aktif disimpan selama akun Anda aktif di platform.</li>
+        <li>Jika Anda menghapus akun, data profil dihapus dalam waktu 30 hari, kecuali data transaksi yang disimpan hingga 5 tahun sesuai regulasi keuangan Indonesia.</li>
+        <li>Log sistem anonim disimpan maksimal 12 bulan untuk keperluan keamanan dan debug.</li>
+        <li>Data chat dalam aplikasi disimpan selama 1 tahun setelah event berlangsung, lalu dihapus secara otomatis.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. ANAK-ANAK -->
+  <section>
+    <div class="section-inner">
+      <h2><span class="num">07</span> Privasi Anak-Anak</h2>
+      <p>Vibe+ ditujukan untuk pengguna berusia <strong style="color:#fff">18 tahun ke atas</strong>. Kami tidak secara sengaja mengumpulkan data pribadi dari anak-anak di bawah 18 tahun. Jika Anda percaya bahwa anak Anda telah memberikan data kepada kami tanpa persetujuan orang tua, segera hubungi kami dan kami akan menghapus data tersebut.</p>
+    </div>
+  </section>
+
+  <!-- 8. COOKIE & PELACAK -->
+  <section>
+    <div class="section-inner">
+      <h2><span class="num">08</span> Cookie dan Teknologi Pelacak</h2>
+      <p>Aplikasi mobile Vibe+ menggunakan:</p>
+      <ul>
+        <li><strong style="color:#fff">Token autentikasi:</strong> disimpan secara lokal di perangkat untuk menjaga sesi login Anda.</li>
+        <li><strong style="color:#fff">Firebase Analytics:</strong> mengumpulkan data penggunaan secara anonim untuk meningkatkan layanan.</li>
+        <li><strong style="color:#fff">Firebase Crashlytics:</strong> merekam log crash untuk membantu kami memperbaiki bug lebih cepat.</li>
+      </ul>
+      <p style="margin-top:12px;">Anda dapat menonaktifkan analitik melalui pengaturan aplikasi kapan saja.</p>
+    </div>
+  </section>
+
+  <!-- 9. PERUBAHAN KEBIJAKAN -->
+  <section>
+    <div class="section-inner">
+      <h2><span class="num">09</span> Perubahan Kebijakan Privasi</h2>
+      <p>Kami dapat memperbarui Kebijakan Privasi ini dari waktu ke waktu. Perubahan signifikan akan diberitahukan melalui notifikasi dalam aplikasi atau email setidaknya <strong style="color:#fff">14 hari</strong> sebelum berlaku. Penggunaan Anda yang berkelanjutan setelah perubahan dianggap sebagai persetujuan terhadap kebijakan yang diperbarui.</p>
+      <p>Versi sebelumnya dapat diminta melalui email di bawah ini.</p>
+    </div>
+  </section>
+
+  <!-- 10. HUKUM YANG BERLAKU -->
+  <section>
+    <div class="section-inner">
+      <h2><span class="num">10</span> Hukum yang Berlaku</h2>
+      <p>Kebijakan Privasi ini tunduk pada hukum Republik Indonesia, termasuk namun tidak terbatas pada:</p>
+      <ul>
+        <li>Undang-Undang No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP).</li>
+        <li>Peraturan Pemerintah No. 71 Tahun 2019 tentang Penyelenggaraan Sistem dan Transaksi Elektronik.</li>
+        <li>Peraturan Menteri Komunikasi dan Informatika terkait perlindungan data pribadi.</li>
+      </ul>
+      <p style="margin-top:12px;">Setiap sengketa yang timbul akan diselesaikan melalui musyawarah terlebih dahulu, dan jika tidak tercapai kesepakatan, akan dibawa ke pengadilan yang berwenang di Jakarta, Indonesia.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <div class="contact-card">
+    <h3>Ada pertanyaan tentang privasi Anda?</h3>
+    <p>Tim kami siap membantu Anda terkait data pribadi dan hak-hak privasi Anda.</p>
+    <a href="mailto:privacy@vibeplus.id" class="email-link">privacy@vibeplus.id</a>
+    <p style="margin-top:16px; font-size:13px;">
+      PT Vibe Plus Indonesia · Jakarta, Indonesia<br>
+      Instagram: <a href="https://instagram.com/vibeplus.id" style="color:var(--accent); text-decoration:none;">@vibeplus.id</a>
+    </p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 <strong>Vibe+</strong> · Semua hak dilindungi undang-undang</p>
+    <p style="margin-top:6px;">Netflix-nya Event Indonesia 🎉</p>
+  </footer>
+
+</div>
+</body>
+</html>
